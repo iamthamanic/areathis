@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Areathis
 
-## Getting Started
+Solo 2D sidescroller RPG scaffold using Next.js App Router, TypeScript, Tailwind + DaisyUI, Phaser 3, Zod, Dexie, Vitest, ESLint/Prettier, Husky.
 
-First, run the development server:
+## Quickstart
 
 ```bash
+npm i
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# open http://localhost:51751
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- dev: next dev -p 51751
+- build: next build
+- start: next start -p 51751
+- typecheck: tsc --noEmit
+- lint: eslint .
+- test: vitest run
+- coverage: vitest run --coverage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+- `src/app` – routes (`/`, `/game`)
+- `src/game` – Phaser scenes (`BootScene`, `MainScene`)
+- `src/features/save` – Dexie DB
+- `src/schemas` – Zod schemas (`env`, `save`)
+- `src/components` – UI components (e.g., `SaveSlotCard`)
+- `src/hooks` – reusable hooks (e.g., `useActivePlayer`)
+- `src/lib` – constants and helpers (`constants.ts`, `level.ts`)
+- `src/types` – ambient typings (e.g., `daisyui`)
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+MIT for code. Add assets under `public/assets` with CC0/CC-BY only.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Security
+- Response security headers set in `next.config.ts` (CSP, X-Frame-Options, X-Content-Type-Options, etc.)
+- Input validation via Zod (see `src/schemas/*`)
 
-## Deploy on Vercel
+## API
+- `GET /api/health` → `{ ok: true }`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Service Worker
+- Minimal `public/sw.js` is registered by client for future asset caching.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Features
+- Phaser 3 integration (pixelArt, Arcade), 960×540 view
+- Dexie offline saves + Export/Import (JSON) (MIT dexie-export-import)
+- Zod Schemas (env/save)
+- DaisyUI + Tailwind
+- Shop UI (DaisyUI) mit Dexie-Persistenz (Buy/Sell)
+- Inventory UI mit Sell, Gold‑Update
+- Pathfinding Helper (EasyStar.js)
+- Service Worker Registration, Audio/Loader helpers
+
+Siehe `CHANGELOG.md` für Release‑Notes.
+
+## Open-Source Credits (Green)
+- dexie-export-import (MIT) – https://www.npmjs.com/package/dexie-export-import – LICENSE: https://github.com/dexie/Dexie.js/blob/master/LICENSE
+- yandeu Platformer Example (MIT) – https://github.com/yandeu/phaser3-typescript-platformer-example – LICENSE im Repo
+- phaserjs/template-nextjs (MIT) – https://github.com/phaserjs/template-nextjs – LICENSE im Repo
+- ourcade/phaser3-item-shop (MIT) – https://github.com/ourcade/phaser3-item-shop – LICENSE im Repo
+- Kenney Assets (CC0) – https://kenney.nl/assets – CC0: https://kenney.nl/support
+- VCSL (CC0) – https://github.com/sgossner/VCSL – CC0: https://versilian-studios.com/vcsl/
